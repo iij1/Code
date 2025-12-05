@@ -1,0 +1,34 @@
+// .devcontainer/devcontainer.json
+{
+  "name": "Boud GUI Fast Lab",
+  
+  // نُشير إلى ملف Dockerfile للبناء السريع والمخصص
+  "build": {
+    "dockerfile": "Dockerfile" 
+  },
+  
+  "features": {
+    // 1. خاصية Docker-in-Docker لتشغيل تطبيقات اللاب
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    
+    // 2. الخاصية الحاسمة للواجهة الرسومية (GUI/VNC Web Streamer)
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "vncPort": 6080 // يمكن تغيير المنفذ
+    }
+  },
+  
+  // يجب فتح منفذيّ اللاب والواجهة الرسومية
+  "forwardPorts": [8080, 6080], 
+  
+  // أمر تشغيل خدمات اللاب بمجرد إنشاء Codespace
+  "postCreateCommand": "docker compose up -d", 
+  
+  "customizations": {
+    // توجيه الطالب للوصول إلى الواجهة الرسومية مباشرة
+    "codespaces": {
+        "openFiles": [], // لا تفتح أي ملف عند البداية
+        "openPort": 6080, // اجعل Codespace يفتح الواجهة الرسومية (6080) تلقائياً في المتصفح الجديد
+        "focusActivityBar": "Ports"
+    }
+  }
+}
